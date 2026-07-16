@@ -1,8 +1,7 @@
-package schpapps.recette.domain.repository;
+package schpapps.recette.domain.ports.repository;
 
 import lombok.Getter;
 import schpapps.recette.domain.entite.ustensile.Ustensile;
-import schpapps.recette.domain.ports.repository.UstensileRepository;
 
 import java.util.Map;
 import java.util.Optional;

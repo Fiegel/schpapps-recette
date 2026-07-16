@@ -4,7 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import schpapps.recette.domain.entite.ustensile.Ustensile;
 import schpapps.recette.domain.exception.UstensileExisteDejaException;
-import schpapps.recette.domain.repository.FakeUstensileRepository;
+import schpapps.recette.domain.ports.repository.FakeUstensileRepository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
