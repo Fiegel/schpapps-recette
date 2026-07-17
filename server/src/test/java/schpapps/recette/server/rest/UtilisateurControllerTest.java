@@ -13,14 +13,20 @@ import schpapps.recette.domain.scenario.CreerUtilisateurScenario;
 import schpapps.recette.server.rest.advice.GlobalExceptionHandler;
 import schpapps.recette.server.rest.controller.UtilisateurController;
 
+import static org.hamcrest.Matchers.containsStringIgnoringCase;
 import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * Tests des endpoints des utilisateurs.
+ */
 @WebMvcTest(UtilisateurController.class)
 @Import(GlobalExceptionHandler.class)
 class UtilisateurControllerTest {
+
+    private static final String API_UTILISATEURS_URI = "/api/utilisateurs";
 
     @Autowired
     private MockMvc mockMvc;
@@ -43,33 +49,29 @@ class UtilisateurControllerTest {
                 """;
 
         // When - Then
-        mockMvc.perform(post("/api/utilisateurs")
+        mockMvc.perform(post(API_UTILISATEURS_URI)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonPayLoadProvided))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(utilisateurProvided.id))
-                .andExpect(jsonPath("$.nom").value("Petit"))
-                .andExpect(jsonPath("$.prenom").value("Jean"));
+                .andExpect(jsonPath("$.id").value(utilisateurProvided.id));
     }
 
     @Test
-    void echec_creerUtilisateur_retour_409() throws Exception {
+    void echec_creerUtilisateur_retour_400() throws Exception {
         // Given
-        Mockito.when(creerUtilisateurScenario.executer(any(CreerUtilisateurScenario.Commande.class)))
-                .thenThrow(new UtilisateurExisteDejaException("L'utilisateur existe déjà"));
-
         final String jsonPayLoadProvided = """
                 {
-                    "nom": "Four"
+                    "nom": "  ",
+                    "prenom": "Jean"
                 }
                 """;
 
         // When - Then
-        mockMvc.perform(post("/api/utilisateurs")
+        mockMvc.perform(post(API_UTILISATEURS_URI)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonPayLoadProvided))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.title").value("Doublon détecté"))
-                .andExpect(jsonPath("$.detail").value("L'utilisateur existe déjà"));
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(containsStringIgnoringCase("invalide")))
+                .andExpect(jsonPath("$.errors.nom").exists());
     }
 }

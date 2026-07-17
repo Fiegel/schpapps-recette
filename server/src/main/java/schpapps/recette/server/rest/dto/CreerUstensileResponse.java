@@ -1,5 +1,6 @@
 package schpapps.recette.server.rest.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import schpapps.recette.domain.entite.ustensile.Ustensile;
 
 /**
@@ -8,7 +9,13 @@ import schpapps.recette.domain.entite.ustensile.Ustensile;
  * @param id L'identifiant technique de l'ustensile créé.
  * @param nom Le nom de l'ustensile créé.
  */
-public record CreerUstensileResponse(String id, String nom) {
+@Schema(description = "Données renvoyées après la création réussie d'un ustensile de cuisine")
+public record CreerUstensileResponse(
+        @Schema(description = "L'identifiant technique unique généré par le système", example = "uste-four")
+        String id,
+
+        @Schema(description = "Le nom de l'ustensile créé", example = "Four")
+        String nom) {
 
     /**
      * Convertit un ustensile vers la réponse.

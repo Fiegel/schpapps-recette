@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * DTO de la requête de création d'un utiisateur.
+ * DTO de la requête de création d'un utilisateur.
  *
  * @param nom Le nom.
  * @param prenom Le prénom.

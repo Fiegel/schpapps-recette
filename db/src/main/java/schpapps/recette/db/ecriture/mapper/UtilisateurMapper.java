@@ -15,10 +15,6 @@ public class UtilisateurMapper {
      * @return Le modèle équivalent.
      */
     public static UtilisateurModel toModel(final Utilisateur utilisateur) {
-        if (utilisateur == null) {
-            return null;
-        }
-
         final UtilisateurModel utilisateurModel = new UtilisateurModel();
         utilisateurModel.setId(utilisateur.id);
         utilisateurModel.setNom(utilisateur.nom);
@@ -34,10 +30,6 @@ public class UtilisateurMapper {
      * @return L'entité du domain équivalente.
      */
     public static Utilisateur toDomain(final UtilisateurModel utilisateurModel) {
-        if (utilisateurModel == null) {
-            return null;
-        }
-
         return new Utilisateur(utilisateurModel.getId(),
                 utilisateurModel.getNom(),
                 utilisateurModel.getPrenom());

@@ -1,5 +1,12 @@
 package schpapps.recette.server.rest.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +23,7 @@ import schpapps.recette.server.rest.dto.CreerUstensileResponse;
  */
 @RequestMapping("/api/ustensiles")
 @RestController
+@Tag(name = "Gestion des ustensiles", description = "API permettant de gérer le cycle de vie des ustensiles de cuisine")
 public class UstensileController {
 
     private final CreerUstensileScenario creerUstensileScenario;
@@ -36,7 +44,19 @@ public class UstensileController {
      * @return La réponse contenant l'ustensile créé.
      */
     @PostMapping
-    public ResponseEntity<CreerUstensileResponse> creerUstensile(@RequestBody CreerUstensileRequest request) {
+    @Operation(summary = "Créer un nouvel ustensile", description = "Permet d'enregistrer un ustensile de cuisine en base de données après validation des données reçues.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201",
+                    description = "Ustensile créé avec succès",
+                    content = {@Content(mediaType = "application/json", schema = @Schema(implementation = CreerUstensileResponse.class))}),
+            @ApiResponse(responseCode = "400",
+                    description = "Données d'entrée invalides",
+                    content = @Content),
+            @ApiResponse(responseCode = "500",
+                    description = "Erreur interne du serveur",
+                    content = @Content)
+    })
+    public ResponseEntity<CreerUstensileResponse> creerUstensile(@Valid @RequestBody CreerUstensileRequest request) {
         final CreerUstensileScenario.Commande commande = new CreerUstensileScenario.Commande(request.nom());
 
         final Ustensile ustensile = creerUstensileScenario.executer(commande);
