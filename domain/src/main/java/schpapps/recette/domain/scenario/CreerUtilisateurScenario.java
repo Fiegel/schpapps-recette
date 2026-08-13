@@ -34,6 +34,22 @@ public class CreerUtilisateurScenario {
      * @param prenom Le prénom.
      */
     public record Commande(String nom, String prenom) {
+
+        /**
+         * Constructeur avec validation des données.
+         *
+         * @param nom    Le nom.
+         * @param prenom Le prénom.
+         */
+        public Commande {
+            if (nom == null || nom.isBlank()) {
+                throw new IllegalArgumentException("Le nom ne peut pas être vide");
+            }
+
+            if (prenom == null || prenom.isBlank()) {
+                throw new IllegalArgumentException("Le prénom ne peut pas être vide");
+            }
+        }
     }
 
     /**

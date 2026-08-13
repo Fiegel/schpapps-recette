@@ -28,6 +28,17 @@ public class CreerUstensileScenario {
      * @param nom Le nom à donner au nouvel ustensile.
      */
     public record Commande(String nom) {
+
+        /**
+         * Constructeur avec validation des données.
+         *
+         * @param nom Le nom.
+         */
+        public Commande {
+            if (nom == null || nom.isBlank()) {
+                throw new IllegalArgumentException("Le nom ne peut pas être vide");
+            }
+        }
     }
 
     /**
@@ -40,7 +51,7 @@ public class CreerUstensileScenario {
         final Ustensile ustensile = Ustensile.generer(commande.nom());
 
         if (ustensileRepository.existsById(ustensile.id)) {
-            throw new UstensileExisteDejaException(ustensile.id);
+            throw UstensileExisteDejaException.genererById(ustensile.id);
         }
 
         return ustensileRepository.save(ustensile);

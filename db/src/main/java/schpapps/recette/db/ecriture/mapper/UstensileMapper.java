@@ -15,10 +15,6 @@ public class UstensileMapper {
      * @return Le modèle équivalent.
      */
     public static UstensileModel toModel(final Ustensile ustensile) {
-        if (ustensile == null) {
-            return null;
-        }
-
         final UstensileModel ustensileModel = new UstensileModel();
         ustensileModel.setId(ustensile.id);
         ustensileModel.setNom(ustensile.nom);
@@ -33,10 +29,6 @@ public class UstensileMapper {
      * @return L'entité du domain équivalente.
      */
     public static Ustensile toDomain(final UstensileModel ustensileModel) {
-        if (ustensileModel == null) {
-            return null;
-        }
-
         return Ustensile.restaurer(ustensileModel.getId(), ustensileModel.getNom());
     }
 }

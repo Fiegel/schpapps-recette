@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -55,7 +56,7 @@ public class UtilisateurController {
                     description = "Erreur interne du serveur",
                     content = @Content)
     })
-    public ResponseEntity<CreerUtilisateurResponse> creerUtilisateur(@RequestBody CreerUtilisateurRequest request) {
+    public ResponseEntity<CreerUtilisateurResponse> creerUtilisateur(@Valid @RequestBody CreerUtilisateurRequest request) {
         final CreerUtilisateurScenario.Commande commande = new CreerUtilisateurScenario.Commande(request.nom(), request.prenom());
 
         final Utilisateur utilisateur = creerUtilisateurScenario.executer(commande);
