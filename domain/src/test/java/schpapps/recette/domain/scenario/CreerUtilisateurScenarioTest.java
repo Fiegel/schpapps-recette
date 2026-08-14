@@ -6,8 +6,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ArgumentsSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import schpapps.recette.domain.entite.utilisateur.Utilisateur;
+import schpapps.recette.domain.enums.AggregateType;
+import schpapps.recette.domain.enums.EventType;
+import schpapps.recette.domain.events.DomainEvent;
 import schpapps.recette.domain.events.UtilisateurCreeEvent;
-import schpapps.recette.domain.ports.publisher.FakeUtilisateurEventPublisher;
+import schpapps.recette.domain.ports.publisher.FakeDomainEventPublisher;
 import schpapps.recette.domain.ports.repository.FakeUtilisateurRepository;
 import schpapps.recette.domain.provider.BlankStringsProvider;
 
@@ -23,15 +26,15 @@ class CreerUtilisateurScenarioTest {
 
     private FakeUtilisateurRepository utilisateurRepository;
 
-    private FakeUtilisateurEventPublisher utilisateurEventPublisher;
+    private FakeDomainEventPublisher domainEventPublisher;
 
     private CreerUtilisateurScenario creerUtilisateurScenario;
 
     @BeforeEach
     void setUp() {
         this.utilisateurRepository = new FakeUtilisateurRepository();
-        this.utilisateurEventPublisher = new FakeUtilisateurEventPublisher();
-        this.creerUtilisateurScenario = new CreerUtilisateurScenario(utilisateurRepository, utilisateurEventPublisher);
+        this.domainEventPublisher = new FakeDomainEventPublisher();
+        this.creerUtilisateurScenario = new CreerUtilisateurScenario(utilisateurRepository, domainEventPublisher);
     }
 
     @Test
@@ -50,12 +53,20 @@ class CreerUtilisateurScenarioTest {
 
         assertThat(utilisateurRepository.getById(utilisateurActual.id)).isPresent();
 
-        final List<UtilisateurCreeEvent> utilisateurCreeEventListActual = utilisateurEventPublisher.getUtilisateurCreeEventList();
-        assertThat(utilisateurCreeEventListActual).hasSize(1);
-        final UtilisateurCreeEvent eventActual = utilisateurCreeEventListActual.getFirst();
-        assertThat(eventActual.id()).isEqualTo(utilisateurActual.id);
-        assertThat(eventActual.nom()).isEqualTo("Doe");
-        assertThat(eventActual.prenom()).isEqualTo("John");
+        final List<DomainEvent> domainEventListActual = domainEventPublisher.getDomainEventList();
+        assertThat(domainEventListActual).hasSize(1);
+
+        final DomainEvent domainEventActual = domainEventListActual.getFirst();
+        assertThat(domainEventActual).isInstanceOf(UtilisateurCreeEvent.class);
+
+        final UtilisateurCreeEvent utilisateurCreeEventActual = (UtilisateurCreeEvent) domainEventActual;
+        assertThat(utilisateurCreeEventActual.eventId()).isNotBlank();
+        assertThat(utilisateurCreeEventActual.aggregateId()).isEqualTo(utilisateurActual.id);
+        assertThat(utilisateurCreeEventActual.aggregateType()).isEqualTo(AggregateType.UTILISATEUR);
+        assertThat(utilisateurCreeEventActual.eventType()).isEqualTo(EventType.UTILISATEUR_CREE);
+        assertThat(utilisateurCreeEventActual.nom()).isEqualTo("Doe");
+        assertThat(utilisateurCreeEventActual.prenom()).isEqualTo("John");
+        assertThat(utilisateurCreeEventActual.occurredOn()).isNotNull();
     }
 
     @ParameterizedTest
